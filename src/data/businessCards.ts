@@ -30,6 +30,7 @@ const BUSINESS_CARDS: Record<string, BusinessCardProfile> = {
     instagram: "vortex_t_hub",
     website: "https://www.vortexglobaltechnologies.in/",
     companyLogo: "/logos/webp/vortexx-logo-horizontal-blue-violet.webp",
+    profileImage: "/arshad-arif-profile.png",
     qrImage: "/arshad-business-card-qr.png",
     theme: { accentFrom: "#2563eb", accentTo: "#7c3aed" },
   },

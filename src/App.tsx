@@ -14,7 +14,6 @@ import AutomationProductsPage from "@/components/AutomationProductsPage";
 import VortexChatbot from "@/components/chatbot/VortexChatbot";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 import BusinessCardPage from "@/components/BusinessCardPage";
-import AddContactPage from "@/components/AddContactPage";
 
 const AdminDashboard = lazy(() => import("@/components/AdminDashboard"));
 
@@ -94,9 +93,7 @@ function App() {
   }, [activePage, isAdminRoute]);
 
   // Business Card Routing
-  const businessCardMatch = pathname.match(
-    /^\/business-card\/([^/]+)(?:\/(contact))?\/?$/,
-  );
+  const businessCardMatch = pathname.match(/^\/business-card\/([^/]+)\/?$/);
 
   if (pathname.startsWith("/business-card/")) {
     let username = "";
@@ -107,10 +104,6 @@ function App() {
         : "";
     } catch {
       username = "";
-    }
-
-    if (businessCardMatch?.[2]) {
-      return <AddContactPage username={username} />;
     }
 
     return <BusinessCardPage username={username} />;
