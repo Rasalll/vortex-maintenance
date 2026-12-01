@@ -40,9 +40,9 @@ export default function BusinessCardPage({ username }: { username: string }) {
   const downloadPdf = () => window.print();
 
   return (
-    <main className="relative min-h-screen overflow-hidden bg-slate-50 px-4 py-10 sm:px-8 sm:py-16">
+    <main className="business-card-page relative min-h-screen overflow-hidden bg-slate-50 px-4 py-10 sm:px-8 sm:py-16">
       <div className="pointer-events-none absolute -top-40 left-1/2 h-96 w-[min(90vw,56rem)] -translate-x-1/2 rounded-full bg-gradient-to-r from-blue-200/60 to-violet-200/70 blur-3xl" />
-      <div className="relative mx-auto flex max-w-4xl flex-col items-center">
+      <div className="business-card-print-content relative mx-auto flex max-w-4xl flex-col items-center">
         <a href="/" className="no-print mb-7 inline-flex items-center gap-2 rounded-full px-3 py-2 text-sm font-medium text-slate-600 transition hover:bg-white hover:text-violet-700"><ArrowLeft size={16} />VORTEX Global Technologies</a>
         <article className="business-card-print-area relative mx-auto w-full max-w-[560px] overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xl shadow-slate-900/10">
           <svg className="business-card-waves pointer-events-none absolute inset-0 h-full w-full" viewBox="0 0 700 400" preserveAspectRatio="none" aria-hidden="true">

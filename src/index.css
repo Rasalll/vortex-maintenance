@@ -845,6 +845,7 @@
   html,
   body,
   #root {
+    box-sizing: border-box !important;
     width: 3.5in !important;
     height: 2in !important;
     min-height: 0 !important;
@@ -852,6 +853,40 @@
     padding: 0 !important;
     overflow: hidden !important;
     background: #fff !important;
+  }
+
+  #root {
+    position: relative !important;
+  }
+
+  .business-card-page {
+    position: static !important;
+    display: block !important;
+    width: 3.5in !important;
+    height: 0 !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+
+  .business-card-page > :not(.business-card-print-content) {
+    display: none !important;
+  }
+
+  .business-card-print-content {
+    position: static !important;
+    display: block !important;
+    width: 3.5in !important;
+    height: 0 !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+
+  .business-card-print-content > :not(.business-card-print-area) {
+    display: none !important;
   }
 
   body * {
@@ -886,6 +921,12 @@
     padding: 0.08in 0.09in 0.08in 0.13in !important;
   }
 
+  .business-card-identity,
+  .business-card-qr-panel {
+    justify-content: flex-start !important;
+    padding-top: 0.12in !important;
+  }
+
   .business-card-layout::before {
     display: block !important;
     top: 0.18in !important;
@@ -900,13 +941,6 @@
 
   .business-card-header {
     gap: 0 !important;
-  }
-
-  .business-card-header img {
-    width: 1.08in !important;
-    height: auto !important;
-    max-width: 100% !important;
-    margin-bottom: 0.035in !important;
   }
 
   .business-card-person {
@@ -988,7 +1022,9 @@
 
   .business-card-qr-panel {
     gap: 0.07in !important;
-    padding: 0.02in 0 0 0.02in !important;
+    padding-right: 0 !important;
+    padding-bottom: 0 !important;
+    padding-left: 0.02in !important;
   }
 
   .business-card-qr-logo-container {
