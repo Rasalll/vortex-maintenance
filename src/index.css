@@ -716,6 +716,20 @@
   padding-left: clamp(0.2rem, 0.8vw, 0.45rem);
 }
 
+.business-card-qr-logo-container {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  max-width: 100%;
+  padding: clamp(0.1rem, 0.35vw, 0.18rem) clamp(0.16rem, 0.5vw, 0.24rem);
+  border: 1px solid rgb(226 232 240 / 75%);
+  border-radius: clamp(0.4rem, 1vw, 0.65rem);
+  background: #fff;
+  box-shadow: 0 2px 8px rgb(15 23 42 / 8%);
+}
+
 .business-card-qr-logo {
   display: block;
   width: clamp(5.5rem, 16vw, 7.5rem);
@@ -795,9 +809,12 @@
     padding: 0.65rem 0 0;
   }
 
+  .business-card-qr-logo-container {
+    padding: 0.12rem 0.18rem;
+  }
+
   .business-card-qr-logo {
     width: 6.5rem;
-    align-self: center;
   }
 
   .business-card-qr-content {
@@ -974,10 +991,15 @@
     padding: 0.02in 0 0 0.02in !important;
   }
 
+  .business-card-qr-logo-container {
+    padding: 0.01in 0.015in !important;
+    border-radius: 0.04in !important;
+    box-shadow: none !important;
+  }
+
   .business-card-qr-logo {
     width: 0.62in !important;
     max-width: 100% !important;
-    margin-bottom: 0.015in !important;
   }
 
   .business-card-qr-content {

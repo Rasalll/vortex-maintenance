@@ -63,7 +63,11 @@ export default function BusinessCardPage({ username }: { username: string }) {
               </div>
             </div>
             <div className="business-card-qr-panel flex min-w-0 flex-col items-center justify-center">
-              {profile.companyLogo && <img src={profile.companyLogo} alt={`${profile.company} logo`} className="business-card-qr-logo" />}
+              {profile.companyLogo && (
+                <div className="business-card-qr-logo-container">
+                  <img src={profile.companyLogo} alt={`${profile.company} logo`} className="business-card-qr-logo" />
+                </div>
+              )}
               <div className="business-card-qr-content">
                 {profile.qrImage && <QRCode src={profile.qrImage} name={profile.name} />}
                 <div className="business-card-qr-caption inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-blue-600 to-violet-700 font-semibold text-white">
