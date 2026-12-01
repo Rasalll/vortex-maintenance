@@ -40,11 +40,11 @@ export default function BusinessCardPage({ username }: { username: string }) {
   const downloadPdf = () => window.print();
 
   return (
-    <main className="business-card-page relative min-h-screen overflow-hidden bg-slate-50 px-4 py-10 sm:px-8 sm:py-16">
-      <div className="pointer-events-none absolute -top-40 left-1/2 h-96 w-[min(90vw,56rem)] -translate-x-1/2 rounded-full bg-gradient-to-r from-blue-200/60 to-violet-200/70 blur-3xl" />
-      <div className="business-card-print-content relative mx-auto flex max-w-4xl flex-col items-center">
-        <a href="/" className="no-print mb-7 inline-flex items-center gap-2 rounded-full px-3 py-2 text-sm font-medium text-slate-600 transition hover:bg-white hover:text-violet-700"><ArrowLeft size={16} />VORTEX Global Technologies</a>
-        <article className="business-card-print-area relative mx-auto w-full max-w-[560px] overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xl shadow-slate-900/10">
+    <main className="business-card-page relative min-h-screen overflow-hidden bg-slate-50 px-4 py-8 sm:px-6 sm:py-12">
+      <div className="pointer-events-none absolute -top-40 left-1/2 h-96 w-[min(90vw,56rem)] -translate-x-1/2 rounded-full bg-gradient-to-r from-blue-200/50 to-violet-200/50 blur-3xl" />
+      <div className="business-card-print-content relative mx-auto flex w-full max-w-6xl flex-col items-center">
+        <a href="/" className="no-print mb-5 inline-flex items-center gap-2 rounded-full px-3 py-2 text-sm font-medium text-slate-600 transition hover:bg-white hover:text-violet-700"><ArrowLeft size={16} />VORTEX Global Technologies</a>
+        <article className="business-card-print-area business-profile-card relative mx-auto w-full">
           <svg className="business-card-waves pointer-events-none absolute inset-0 h-full w-full" viewBox="0 0 700 400" preserveAspectRatio="none" aria-hidden="true">
             <defs>
               <linearGradient id="cardWaveTop" x1="0" x2="1" y1="0" y2="1"><stop stopColor="#08b8f5" /><stop offset="0.55" stopColor="#2351f5" /><stop offset="1" stopColor="#cf16df" /></linearGradient>
@@ -54,20 +54,18 @@ export default function BusinessCardPage({ username }: { username: string }) {
             <path d="M0 365c68 18 116 49 181 42 52-6 86-31 143 28H0Z" fill="url(#cardWaveBottom)" opacity=".9" />
             <path d="M0 382c65 16 116 41 179 35 54-5 88-23 145 15H0Z" fill="url(#cardWaveTop)" opacity=".54" />
           </svg>
-          <div className="business-card-layout relative grid h-full">
-            <div className="business-card-identity flex min-w-0 flex-col justify-center">
-              <BusinessCardHeader profile={profile} compact showLogo={false} />
-              <div className="business-card-contact-list">
-                <ContactDetails profile={profile} compact />
-                <SocialLinks profile={profile} compact />
-              </div>
+          <div className="business-card-layout business-profile-layout relative grid">
+            <div className="business-card-identity business-profile-main flex min-w-0 flex-col">
+              <section className="business-profile-header" aria-label="Profile">
+                <BusinessCardHeader profile={profile} compact showLogo />
+              </section>
+              <section className="business-card-contact-list business-profile-contact-section" aria-labelledby="contact-heading">
+                <h2 id="contact-heading" className="business-profile-section-title">Contact</h2>
+                <ContactDetails profile={profile} />
+                <SocialLinks profile={profile} />
+              </section>
             </div>
-            <div className="business-card-qr-panel flex min-w-0 flex-col items-center justify-center">
-              {profile.companyLogo && (
-                <div className="business-card-qr-logo-container">
-                  <img src={profile.companyLogo} alt={`${profile.company} logo`} className="business-card-qr-logo" />
-                </div>
-              )}
+            <aside className="business-card-qr-panel business-profile-aside flex min-w-0 flex-col items-center">
               <div className="business-card-qr-content">
                 {profile.qrImage && <QRCode src={profile.qrImage} name={profile.name} />}
                 <div className="business-card-qr-caption inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-blue-600 to-violet-700 font-semibold text-white">
@@ -75,14 +73,14 @@ export default function BusinessCardPage({ username }: { username: string }) {
                   <span>Scan QR to<br />Add Contact</span>
                 </div>
               </div>
-            </div>
+            </aside>
           </div>
         </article>
-        <div className="no-print mt-6 flex w-full max-w-[560px] items-center gap-3">
-          <button type="button" onClick={downloadPdf} className="inline-flex min-h-12 min-w-0 flex-1 items-center justify-center gap-2 rounded-full bg-gradient-to-r from-blue-600 to-violet-600 px-3 text-sm font-semibold text-white shadow-lg shadow-violet-600/20 transition hover:-translate-y-0.5 hover:shadow-xl focus:outline-none focus-visible:ring-4 focus-visible:ring-violet-300 sm:min-h-14 sm:gap-2.5 sm:px-6 sm:text-base"><Download size={19} aria-hidden="true" />Download PDF</button>
+        <div className="no-print business-card-actions mt-5 flex w-full items-center gap-3">
+          <button type="button" onClick={downloadPdf} className="inline-flex min-h-12 min-w-0 flex-1 items-center justify-center gap-2 rounded-full bg-gradient-to-r from-blue-600 to-violet-600 px-4 text-sm font-semibold text-white shadow-lg shadow-violet-600/20 transition hover:-translate-y-0.5 hover:shadow-xl focus:outline-none focus-visible:ring-4 focus-visible:ring-violet-300 sm:min-h-14 sm:gap-2.5 sm:px-6 sm:text-base"><Download size={19} aria-hidden="true" />Download PDF</button>
           <SaveContactButton profile={profile} variant="secondary" />
         </div>
-        <p className="no-print mt-3 max-w-[560px] text-center text-xs text-slate-500">PDF opens the print dialog. Choose “Save as PDF” to save the card at 3.5 × 2 inches.</p>
+        <p className="no-print mt-3 text-center text-xs text-slate-500">Download a PDF copy of this profile or save the contact to your device.</p>
       </div>
     </main>
   );

@@ -27,7 +27,7 @@ const BUSINESS_CARDS: Record<string, BusinessCardProfile> = {
     company: "VORTEX Global Technologies",
     phone: "+91 8606 288 788",
     email: "arshadceo.vgt@gmail.com",
-    instagram: "vortex_technology_hub",
+    instagram: "arrshadd.ariff",
     website: "https://www.vortexglobaltechnologies.in/",
     companyLogo: "/vortex-digital-card-logo.png",
     profileImage: "/arshad-arif-profile.png",
