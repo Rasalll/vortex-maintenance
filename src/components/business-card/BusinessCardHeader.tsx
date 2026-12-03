@@ -12,7 +12,7 @@ export default function BusinessCardHeader({ profile, compact = false, showLogo 
         </div>
       ))}
       {!compact && <p className="text-xs font-semibold uppercase tracking-[0.24em] text-violet-700">Digital Business Card</p>}
-      <div className={`business-card-person ${compact ? '' : 'mt-3'}`}>
+      <div className={`business-card-person ${profile.profileImage ? 'business-card-person-with-image' : 'business-card-person-without-image'} ${compact ? '' : 'mt-3'}`}>
         {profile.profileImage && <img src={profile.profileImage} alt={`${profile.name} portrait`} className="business-card-profile-image" />}
         <div className="business-card-person-copy">
           <span className="business-card-name-accent" aria-hidden="true" />

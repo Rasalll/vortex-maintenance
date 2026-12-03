@@ -3,7 +3,7 @@ import type { BusinessCardProfile } from '@/data/businessCards';
 
 export default function ContactDetails({ profile, compact = false }: { profile: BusinessCardProfile; compact?: boolean }) {
   const details = [
-    { label: 'Phone', value: profile.phone, href: `tel:${profile.phone.replace(/[^+\d]/g, '')}`, Icon: Phone },
+    ...(profile.phone ? [{ label: 'Phone', value: profile.phone, href: `tel:${profile.phone.replace(/[^+\d]/g, '')}`, Icon: Phone }] : []),
     { label: 'Email', value: profile.email, href: `mailto:${profile.email}`, Icon: AtSign },
     ...(profile.website ? [{ label: 'Website', value: profile.website.replace(/^https?:\/\//, '').replace(/\/$/, ''), href: profile.website, Icon: Globe2 }] : []),
     ...(profile.address ? [{ label: 'Address', value: profile.address, href: `https://maps.google.com/?q=${encodeURIComponent(profile.address)}`, Icon: MapPin }] : []),

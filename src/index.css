@@ -1185,6 +1185,10 @@
   min-width: 0;
 }
 
+.business-card-action-links-single {
+  grid-template-columns: minmax(0, 1fr);
+}
+
 .business-card-action-link {
   display: flex;
   min-width: 0;
@@ -1832,5 +1836,243 @@
 
   .business-card-pdf-only .business-card-contact-value {
     font-size: 6.5pt !important;
+  }
+}
+
+/* Use the printer's selected paper size consistently on desktop and mobile. */
+@page {
+  size: auto;
+  margin: 0.25in;
+}
+
+@media print {
+  html,
+  body,
+  #root,
+  .business-card-page {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    background: #fff !important;
+  }
+
+  .business-profile-screen-layout {
+    display: none !important;
+  }
+
+  .business-card-print-content {
+    position: static !important;
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+
+  .business-card-print-content > :not(.business-card-print-area) {
+    display: none !important;
+  }
+
+  .business-card-pdf-only {
+    display: block !important;
+  }
+
+  body * {
+    visibility: hidden !important;
+  }
+
+  .business-card-print-area,
+  .business-card-print-area * {
+    visibility: visible !important;
+  }
+
+  .business-card-print-area {
+    position: relative !important;
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    height: auto !important;
+    min-height: 0 !important;
+    aspect-ratio: 7 / 4 !important;
+    margin: 0 !important;
+    overflow: hidden !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 0.16in !important;
+    box-shadow: none !important;
+    break-inside: avoid-page !important;
+    page-break-inside: avoid !important;
+    print-color-adjust: exact !important;
+    -webkit-print-color-adjust: exact !important;
+  }
+
+  .business-card-print-area .business-card-waves {
+    height: 100% !important;
+    opacity: 0.94 !important;
+  }
+
+  .business-card-print-area .business-card-layout {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr) !important;
+    align-items: center !important;
+    width: 100% !important;
+    height: 100% !important;
+    gap: 0 !important;
+    padding: 0.28in 0.38in !important;
+  }
+
+  .business-card-print-area .business-card-identity {
+    justify-content: center !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    padding: 0 !important;
+  }
+
+  .business-card-print-area .business-card-pdf-logo-panel {
+    display: flex !important;
+    min-width: 0 !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 0.1in !important;
+    border: 0 !important;
+  }
+
+  .business-card-print-area .business-card-qr-logo-container {
+    display: grid !important;
+    width: 100% !important;
+    max-width: 1.9in !important;
+    place-items: center !important;
+    padding: 0.08in !important;
+    border: 0 !important;
+    border-radius: 0.12in !important;
+    background: #fff !important;
+    box-shadow: none !important;
+  }
+
+  .business-card-print-area .business-card-qr-logo {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    object-fit: contain !important;
+  }
+
+  .business-card-print-area .business-card-header {
+    gap: 0 !important;
+  }
+
+  .business-card-print-area .business-card-logo {
+    width: 1.65in !important;
+    height: auto !important;
+    max-width: 100% !important;
+    margin: 0 0 0.22in !important;
+    object-fit: contain !important;
+  }
+
+  .business-card-print-area .business-card-person {
+    display: grid !important;
+    grid-template-columns: 0.72in minmax(0, 1fr) !important;
+    align-items: center !important;
+    gap: 0.18in !important;
+  }
+
+  .business-card-print-area .business-card-person-without-image {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .business-card-print-area .business-card-profile-image {
+    width: 0.72in !important;
+    height: 0.72in !important;
+    flex: 0 0 0.72in !important;
+    border-radius: 0.1in !important;
+    object-fit: cover !important;
+    object-position: center 25% !important;
+  }
+
+  .business-card-print-area .business-card-person-copy {
+    grid-template-columns: 0.035in minmax(0, 1fr) !important;
+    gap: 0.12in !important;
+    min-width: 0 !important;
+  }
+
+  .business-card-print-area .business-card-name-accent {
+    min-height: 0.58in !important;
+  }
+
+  .business-card-pdf-only .business-card-name {
+    color: #1837bc !important;
+    font-size: 24pt !important;
+    line-height: 1.08 !important;
+    white-space: normal !important;
+  }
+
+  .business-card-print-area .business-card-designation {
+    margin-top: 0.05in !important;
+    font-size: 16pt !important;
+    line-height: 1.2 !important;
+  }
+
+  .business-card-print-area .business-card-company {
+    margin-top: 0.035in !important;
+    font-size: 13pt !important;
+    line-height: 1.2 !important;
+  }
+
+  .business-card-print-area .business-card-contact-list {
+    display: grid !important;
+    gap: 0.1in !important;
+    margin-top: 0.24in !important;
+  }
+
+  .business-card-print-area .business-card-contact-details,
+  .business-card-print-area .business-card-social-links {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 0.1in !important;
+    width: 100% !important;
+  }
+
+  .business-card-print-area .business-card-contact-link,
+  .business-card-print-area .business-card-social-link {
+    display: flex !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 0.12in !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    color: #111827 !important;
+    font-size: 12pt !important;
+    line-height: 1.2 !important;
+    text-decoration: none !important;
+  }
+
+  .business-card-print-area .business-card-icon-tile {
+    flex: 0 0 0.34in !important;
+    width: 0.34in !important;
+    height: 0.34in !important;
+    border-radius: 0.08in !important;
+  }
+
+  .business-card-print-area .business-card-icon-tile svg {
+    width: 0.2in !important;
+    height: 0.2in !important;
+  }
+
+  .business-card-print-area .business-card-contact-value {
+    color: #111827 !important;
+    font-size: 12pt !important;
+    line-height: 1.25 !important;
+    overflow-wrap: anywhere !important;
   }
 }

@@ -218,7 +218,7 @@ export default function BusinessCardPage({ username }: { username: string }) {
                 <SocialLinks profile={profile} compact />
               </div>
             </div>
-            <div className="business-card-qr-panel flex min-w-0 flex-col items-center justify-center">
+            <aside className="business-card-qr-panel business-card-pdf-logo-panel flex min-w-0 items-center justify-center">
               {profile.companyLogo && (
                 <div className="business-card-qr-logo-container">
                   <img
@@ -228,20 +228,7 @@ export default function BusinessCardPage({ username }: { username: string }) {
                   />
                 </div>
               )}
-              <div className="business-card-qr-content">
-                {profile.qrImage && (
-                  <QRCode src={profile.qrImage} name={profile.name} />
-                )}
-                <div className="business-card-qr-caption inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-blue-600 to-violet-700 font-semibold text-white">
-                  <ScanLine aria-hidden="true" />
-                  <span>
-                    Scan QR to
-                    <br />
-                    Add Contact
-                  </span>
-                </div>
-              </div>
-            </div>
+            </aside>
           </div>
         </article>
         <div className="no-print business-card-actions mt-5 flex w-full items-center gap-3">

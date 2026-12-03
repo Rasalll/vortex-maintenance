@@ -75,9 +75,15 @@ function App() {
   }, []);
 
   const isAdminRoute = pathname.toLowerCase().startsWith("/admin");
+  const isBusinessCardRoute = pathname
+    .toLowerCase()
+    .startsWith("/business-card/");
 
   useEffect(() => {
-    if (isAdminRoute) {
+    // BusinessCardPage owns its profile-specific title and social metadata.
+    if (isBusinessCardRoute) {
+      return;
+    } else if (isAdminRoute) {
       document.title = "VORTEX CMS | Admin";
     } else if (activePage === "institute") {
       document.title = "AI Integrated Technology Institute | VORTEX Academy";
@@ -90,7 +96,7 @@ function App() {
       document.title =
         "VORTEX Global Technologies | AI & Software Company in Manjeri, Malappuram";
     }
-  }, [activePage, isAdminRoute]);
+  }, [activePage, isAdminRoute, isBusinessCardRoute]);
 
   // Business Card Routing
   const businessCardMatch = pathname.match(/^\/business-card\/([^/]+)\/?$/);
