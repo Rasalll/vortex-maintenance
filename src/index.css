@@ -993,6 +993,14 @@
   }
 }
 /* Digital profile page layout */
+.business-card-print-logo {
+  display: none;
+}
+
+.business-card-pdf-only {
+  display: none;
+}
+
 .business-profile-card {
   overflow: visible;
   border: 0;
@@ -1002,10 +1010,14 @@
 }
 
 .business-profile-layout {
-  grid-template-columns: minmax(0, 1.2fr) minmax(18rem, 0.8fr);
+  grid-template-columns: minmax(0, 1fr);
   align-items: start;
   gap: clamp(1.25rem, 3vw, 2rem);
   padding: 0;
+}
+
+.business-profile-aside {
+  display: none;
 }
 
 .business-card-waves {
@@ -1166,6 +1178,56 @@
   max-width: 100%;
 }
 
+.business-card-action-links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.business-card-action-link {
+  display: flex;
+  min-width: 0;
+  min-height: 3.25rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  padding: 0.65rem 0.9rem;
+  border: 1px solid #ddd6fe;
+  border-radius: 1rem;
+  background: #fff;
+  color: #4c1d95;
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+  text-decoration: none;
+  transition: border-color 160ms ease, background-color 160ms ease, box-shadow 160ms ease;
+}
+
+.business-card-action-link:hover {
+  border-color: #a78bfa;
+  background: #faf5ff;
+  box-shadow: 0 5px 14px rgb(79 70 229 / 9%);
+}
+
+.business-card-action-icon {
+  display: grid;
+  flex: 0 0 2rem;
+  width: 2rem;
+  height: 2rem;
+  place-items: center;
+  border-radius: 0.65rem;
+  background: #f5f3ff;
+  color: #6d28d9;
+}
+
+.business-card-whatsapp-link .business-card-action-icon {
+  border: 1px solid #bbf7d0;
+  background: #fff;
+  color: #25d366;
+}
+
 @media (max-width: 760px) {
   .business-profile-layout {
     grid-template-columns: minmax(0, 1fr);
@@ -1183,6 +1245,10 @@
 
   .business-card-actions {
     flex-direction: column;
+  }
+
+  .business-card-action-links {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .business-card-actions > button {
@@ -1280,6 +1346,442 @@
   }
 }
 
+/* Keep the previous print-to-PDF card output while the screen stays a profile page. */
+@page {
+  size: 3.5in 2in;
+  margin: 0;
+}
+
+@media print {
+  .business-profile-screen-layout {
+    display: none !important;
+  }
+
+  .business-card-pdf-only {
+    display: block !important;
+  }
+
+  .business-card-print-content > :not(.business-card-print-area) {
+    display: none !important;
+  }
+
+  body * {
+    visibility: hidden !important;
+  }
+
+  .business-card-print-area,
+  .business-card-print-area * {
+    visibility: visible !important;
+  }
+
+  .business-card-layout {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr) !important;
+    gap: 0.08in !important;
+    padding: 0.08in 0.09in 0.08in 0.13in !important;
+  }
+
+  .business-card-layout::before {
+    position: absolute !important;
+    top: 0.18in !important;
+    bottom: 0.18in !important;
+    left: 60% !important;
+    display: block !important;
+    width: 1px !important;
+    background: linear-gradient(to bottom, transparent, #2563eb 12%, #7c3aed 88%, transparent) !important;
+    content: '' !important;
+  }
+
+  .business-card-identity,
+  .business-card-qr-panel {
+    justify-content: flex-start !important;
+    padding-top: 0.12in !important;
+  }
+
+  .business-card-contact-list {
+    gap: 0.025in !important;
+    margin-top: 0.06in !important;
+  }
+
+  .business-card-header {
+    gap: 0 !important;
+  }
+
+  .business-card-person {
+    gap: 0.07in !important;
+  }
+
+  .business-card-profile-image {
+    width: 0.43in !important;
+    height: 0.43in !important;
+    border-radius: 0.08in !important;
+    object-fit: cover !important;
+  }
+
+  .business-card-person-copy {
+    grid-template-columns: 0.035in minmax(0, 1fr) !important;
+    gap: 0.055in !important;
+  }
+
+  .business-card-name-accent {
+    min-height: 0.28in !important;
+  }
+
+  .business-card-name {
+    color: #1837bc !important;
+    font-size: 11pt !important;
+    line-height: 1.05 !important;
+    white-space: nowrap !important;
+  }
+
+  .business-card-designation {
+    margin-top: 0.025in !important;
+    font-size: 7pt !important;
+    line-height: 1.1 !important;
+  }
+
+  .business-card-company {
+    margin-top: 0.02in !important;
+    font-size: 6pt !important;
+    line-height: 1.1 !important;
+  }
+
+  .business-card-contact-details {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 0.045in !important;
+  }
+
+  .business-card-contact-link {
+    gap: 0.055in !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    align-items: center !important;
+    text-decoration: none !important;
+  }
+
+  .business-card-icon-tile {
+    flex: 0 0 0.18in !important;
+    width: 0.18in !important;
+    height: 0.18in !important;
+    border-radius: 0.045in !important;
+  }
+
+  .business-card-icon-tile svg {
+    width: 0.11in !important;
+    height: 0.11in !important;
+  }
+
+  .business-card-contact-value {
+    font-size: 6.5pt !important;
+    line-height: 1.08 !important;
+    overflow-wrap: anywhere !important;
+  }
+
+  .business-card-social-links {
+    display: flex !important;
+    width: 100% !important;
+    gap: 0 !important;
+  }
+
+  .business-card-social-link {
+    gap: 0.055in !important;
+    min-height: 0 !important;
+    font-size: 6.5pt !important;
+    line-height: 1.08 !important;
+    padding: 0 !important;
+    text-decoration: none !important;
+  }
+
+  .business-card-qr-panel {
+    gap: 0.07in !important;
+    padding-right: 0 !important;
+    padding-bottom: 0 !important;
+    padding-left: 0.02in !important;
+    border-left: 0 !important;
+  }
+
+  .business-card-qr-logo-container {
+    padding: 0.01in 0.015in !important;
+    border-radius: 0.04in !important;
+    box-shadow: none !important;
+  }
+
+  .business-card-qr-logo {
+    width: 0.62in !important;
+    max-width: 100% !important;
+  }
+
+  .business-card-qr-content {
+    gap: 0.07in !important;
+  }
+
+  .business-card-qr-frame {
+    width: 0.72in !important;
+    flex: 0 0 0.72in !important;
+    padding: 0.045in !important;
+    border-radius: 0.1in !important;
+    background-size:
+      0.17in 0.025in, 0.025in 0.17in,
+      0.17in 0.025in, 0.025in 0.17in,
+      0.17in 0.025in, 0.025in 0.17in,
+      0.17in 0.025in, 0.025in 0.17in, auto !important;
+  }
+
+  .business-card-qr-caption {
+    width: 0.96in !important;
+    min-height: 0.27in !important;
+    gap: 0.045in !important;
+    padding: 0.03in 0.045in !important;
+    font-size: 5.4pt !important;
+  }
+
+  .business-card-qr-caption svg {
+    width: 0.15in !important;
+    height: 0.15in !important;
+  }
+
+  .business-card-waves {
+    height: 100% !important;
+    opacity: 1 !important;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+
+  html,
+  body,
+  #root {
+    box-sizing: border-box !important;
+    width: 3.5in !important;
+    height: 2in !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    background: #fff !important;
+  }
+
+  .business-card-page {
+    position: static !important;
+    display: block !important;
+    width: 3.5in !important;
+    height: 0 !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+
+  .business-card-print-content {
+    position: static !important;
+    display: block !important;
+    width: 3.5in !important;
+    height: 0 !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+
+  body * {
+    visibility: hidden !important;
+  }
+
+  .business-card-print-area,
+  .business-card-print-area * {
+    visibility: visible !important;
+  }
+
+  .business-card-print-area {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 3.5in !important;
+    height: 2in !important;
+    max-width: none !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    overflow: hidden !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .business-profile-layout {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr) !important;
+    gap: 0.08in !important;
+    height: 2in !important;
+    padding: 0.08in 0.09in 0.08in 0.13in !important;
+  }
+
+  .business-card-waves {
+    height: 100% !important;
+    opacity: 0.94 !important;
+  }
+
+  .business-profile-layout::before {
+    position: absolute !important;
+    z-index: 2 !important;
+    top: 0.18in !important;
+    bottom: 0.18in !important;
+    left: 60% !important;
+    display: block !important;
+    width: 1px !important;
+    background: linear-gradient(to bottom, transparent, #2563eb 12%, #7c3aed 88%, transparent) !important;
+    content: '' !important;
+  }
+
+  .business-profile-main {
+    gap: 0.035in !important;
+  }
+
+  .business-profile-header,
+  .business-profile-contact-section,
+  .business-profile-aside {
+    min-width: 0 !important;
+    padding: 0.045in !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+
+  .business-profile-header .business-card-logo {
+    display: none !important;
+  }
+
+  .business-card-print-logo {
+    display: grid !important;
+    width: max-content !important;
+    max-width: 100% !important;
+    align-self: center !important;
+    padding: 0.025in 0.04in !important;
+    border: 0 !important;
+    border-radius: 0.06in !important;
+    background: #fff !important;
+  }
+
+  .business-card-print-logo .business-card-qr-logo {
+    width: 0.82in !important;
+    max-width: 100% !important;
+  }
+
+  .business-card-person {
+    gap: 0.06in !important;
+  }
+
+  .business-profile-header .business-card-profile-image {
+    width: 0.38in !important;
+    height: 0.38in !important;
+    border-radius: 0.05in !important;
+  }
+
+  .business-card-person-copy {
+    grid-template-columns: 0.025in minmax(0, 1fr) !important;
+    gap: 0.04in !important;
+  }
+
+  .business-card-name-accent {
+    min-height: 0.26in !important;
+  }
+
+  .business-card-name {
+    font-size: 9pt !important;
+    line-height: 1.05 !important;
+    white-space: nowrap !important;
+  }
+
+  .business-card-designation {
+    margin-top: 0.02in !important;
+    font-size: 6.5pt !important;
+    line-height: 1.1 !important;
+  }
+
+  .business-card-company {
+    margin-top: 0.015in !important;
+    font-size: 5.5pt !important;
+    line-height: 1.1 !important;
+  }
+
+  .business-profile-contact-section {
+    display: grid !important;
+    gap: 0.025in !important;
+  }
+
+  .business-profile-section-title {
+    display: none !important;
+  }
+
+  .business-card-contact-details,
+  .business-card-social-list {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 0.025in !important;
+  }
+
+  .business-profile-contact-row {
+    min-height: 0 !important;
+    gap: 0.04in !important;
+    padding: 0.015in 0.025in !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+
+  .business-profile-row-icon {
+    flex-basis: 0.18in !important;
+    width: 0.18in !important;
+    height: 0.18in !important;
+    border-radius: 0.035in !important;
+    background: linear-gradient(145deg, #6710bd, #8615c8) !important;
+    color: #fff !important;
+  }
+
+  .business-profile-row-icon svg {
+    width: 0.11in !important;
+    height: 0.11in !important;
+  }
+
+  .business-profile-row-copy {
+    display: block !important;
+  }
+
+  .business-profile-row-label {
+    display: none !important;
+  }
+
+  .business-card-contact-value {
+    font-size: 6pt !important;
+    line-height: 1.08 !important;
+    overflow-wrap: anywhere !important;
+  }
+
+  .business-profile-aside {
+    justify-content: center !important;
+    gap: 0.07in !important;
+  }
+
+  .business-profile-aside .business-card-qr-frame {
+    width: 0.78in !important;
+    padding: 0.04in !important;
+  }
+
+  .business-card-qr-caption {
+    min-height: 0.27in !important;
+    gap: 0.04in !important;
+    padding: 0.03in 0.045in !important;
+    font-size: 5.4pt !important;
+  }
+
+  .business-card-qr-caption svg {
+    width: 0.15in !important;
+    height: 0.15in !important;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
@@ -1305,4 +1807,30 @@
     transparent 50%,
     black 100%
   );
+}
+
+@media print {
+  .business-card-pdf-only .business-card-name {
+    color: #1837bc !important;
+    font-size: 11pt !important;
+  }
+
+  .business-card-pdf-only .business-card-designation {
+    font-size: 7pt !important;
+  }
+
+  .business-card-pdf-only .business-card-company {
+    font-size: 6pt !important;
+  }
+
+  .business-card-pdf-only .business-card-contact-link,
+  .business-card-pdf-only .business-card-social-link {
+    min-height: 0 !important;
+    height: auto !important;
+    padding: 0 !important;
+  }
+
+  .business-card-pdf-only .business-card-contact-value {
+    font-size: 6.5pt !important;
+  }
 }
