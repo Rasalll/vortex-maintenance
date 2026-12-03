@@ -23,7 +23,12 @@ function GoogleIcon() {
 export default function BusinessCardActionLinks({ profile }: { profile: BusinessCardProfile }) {
   const whatsappNumber = (profile.whatsapp || profile.phone || '').replace(/\D/g, '');
   const whatsappUrl = `https://wa.me/${whatsappNumber}`;
-  const reviewUrl = `https://search.google.com/local/writereview?placeid=${encodeURIComponent(profile.businessPlaceID)}`;
+  const businessPlaceID = profile.businessPlaceID?.trim();
+  const reviewUrl = businessPlaceID
+    ? `https://search.google.com/local/writereview?placeid=${encodeURIComponent(businessPlaceID)}`
+    : undefined;
+
+  if (!whatsappNumber && !reviewUrl) return null;
 
   return (
     <div className={`no-print business-card-action-links ${whatsappNumber ? '' : 'business-card-action-links-single'}`} aria-label="Quick actions">
@@ -33,10 +38,12 @@ export default function BusinessCardActionLinks({ profile }: { profile: Business
           <span>Contact on WhatsApp</span>
         </a>
       )}
-      <a href={reviewUrl} target="_blank" rel="noreferrer" className="business-card-action-link">
-        <span className="business-card-action-icon"><GoogleIcon /></span>
-        <span>Google Review</span>
-      </a>
+      {reviewUrl && (
+        <a href={reviewUrl} target="_blank" rel="noreferrer" className="business-card-action-link">
+          <span className="business-card-action-icon"><GoogleIcon /></span>
+          <span>Google Review</span>
+        </a>
+      )}
     </div>
   );
 }

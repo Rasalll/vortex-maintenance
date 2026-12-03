@@ -6,7 +6,7 @@ export interface BusinessCardProfile {
   phone?: string;
   email: string;
   instagram: string;
-  businessPlaceID: string;
+  businessPlaceID?: string;
   website?: string;
   linkedin?: string;
   whatsapp?: string;
@@ -43,7 +43,7 @@ const BUSINESS_CARDS: Record<string, BusinessCardProfile> = {
     phone: "+91 8606 101 333",
     email: "sanoob.vth@gmail.com",
     instagram: "sanoob_vortex",
-    businessPlaceID: "ChIJY_4IPrA3pjsRTNHLmNtXMps",
+    // businessPlaceID: "ChIJY_4IPrA3pjsRTNHLmNtXMps",
     website: "https://www.vortexglobaltechnologies.in/",
     companyLogo: "/vortex-digital-card-logo.png",
     profileImage: "/digital_card/sanoob_pookodan.jpg",
@@ -56,7 +56,7 @@ const BUSINESS_CARDS: Record<string, BusinessCardProfile> = {
     phone: "+91 8606 115 333",
     email: "rinsha.vth@gmail.com",
     instagram: "rinsha_vth",
-    businessPlaceID: "ChIJY_4IPrA3pjsRTNHLmNtXMps",
+    // businessPlaceID: "ChIJY_4IPrA3pjsRTNHLmNtXMps",
     website: "https://www.vortexglobaltechnologies.in/",
     companyLogo: "/vortex-digital-card-logo.png",
   },
@@ -68,7 +68,7 @@ const BUSINESS_CARDS: Record<string, BusinessCardProfile> = {
     phone: "+91 8606 117 333",
     email: "anupriya.vth@gmail.com",
     instagram: "anupriya_vortex",
-    businessPlaceID: "ChIJY_4IPrA3pjsRTNHLmNtXMps",
+    // businessPlaceID: "ChIJY_4IPrA3pjsRTNHLmNtXMps",
     website: "https://www.vortexglobaltechnologies.in/",
     companyLogo: "/vortex-digital-card-logo.png",
   },
@@ -80,7 +80,7 @@ const BUSINESS_CARDS: Record<string, BusinessCardProfile> = {
     phone: "+91 8606 101 333",
     email: "rasal.vth@gmail.com",
     instagram: "rasal.vortex",
-    businessPlaceID: "ChIJY_4IPrA3pjsRTNHLmNtXMps",
+    // businessPlaceID: "ChIJY_4IPrA3pjsRTNHLmNtXMps",
     website: "https://www.vortexglobaltechnologies.in/",
     companyLogo: "/vortex-digital-card-logo.png",
   },
